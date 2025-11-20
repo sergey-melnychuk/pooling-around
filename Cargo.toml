@@ -1,0 +1,31 @@
+[package]
+name = "pooling-around"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.76.0"
+authors = ["Sergey Melnychuk"]
+description = "A production-ready generic async resource pool for Rust with automatic resource management, configurable limits, and lifecycle management"
+license = "MIT"
+repository = "https://github.com/sergey-melnychuk/pooling-around"
+keywords = ["pool", "connection-pool", "async", "tokio", "resource-management"]
+categories = ["asynchronous", "concurrency"]
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+thiserror = "1.0"
+tracing = { version = "0.1", optional = true }
+async-trait = "0.1"
+
+[features]
+default = []
+observability = ["tracing"]
+
+[dev-dependencies]
+tokio-test = "0.4"
+sqlx = { version = "0.8", features = ["runtime-tokio-rustls", "postgres"] }
+redis = { version = "0.32", features = ["tokio-comp"] }
+criterion = { version = "0.5", features = ["html_reports", "async_tokio"] }
+
+[[bench]]
+name = "pool_benchmarks"
+harness = false
