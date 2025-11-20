@@ -24,7 +24,7 @@ observability = ["tracing"]
 tokio-test = "0.4"
 sqlx = { version = "0.8", features = ["runtime-tokio-rustls", "postgres"] }
 redis = { version = "0.32", features = ["tokio-comp"] }
-criterion = { version = "0.5", features = ["html_reports", "async_tokio"] }
+criterion = { version = "0.7", features = ["html_reports", "async_tokio"] }
 
 [[bench]]
 name = "pool_benchmarks"
